@@ -1,4 +1,5 @@
 import React, { use } from "react";
+import { Link } from "react-router";
 
 const friendsPromise = fetch("/friendsData.json").then((res) => res.json());
 
@@ -11,7 +12,7 @@ const AllFriends = () => {
       {friends.map((friend) => {
         return (
           
-            <div className="bg-white rounded-2xl shadow-md p-6 text-center h-full w-full flex flex-col">
+            <Link to ={`/friendDetails/${friend.id}`} className="bg-white rounded-2xl shadow-md p-6 text-center h-full w-full flex flex-col">
              
               <img
                 src={friend.picture}
@@ -63,7 +64,7 @@ const AllFriends = () => {
                   </span>
                 </div>
               )}
-            </div>
+            </Link>
         
         );
       })}
