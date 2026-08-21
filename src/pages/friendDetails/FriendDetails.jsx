@@ -1,13 +1,16 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import { useLoaderData, useParams } from "react-router";
-
+import Call from "/images/call.png";
+import Text from "/images/text.png";
+import Video from "/images/video.png";
+import { FriendContext } from "../../context/FriendContext";
 
 const FriendDetails = () => {
   const { id } = useParams();
+  const friendId = Number(id);
   const friends = useLoaderData();
   const expectedFriend = friends.find((friend) => friend.id == id);
   const {
-    
     name,
     picture,
     email,
@@ -18,11 +21,14 @@ const FriendDetails = () => {
     goal,
     next_due_date,
   } = expectedFriend;
+
+  const formattedDate = new Date(next_due_date).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+  const {handleAdd,contact}= useContext(FriendContext);
   
-   const formattedDate = new Date(next_due_date).toLocaleDateString(
-    "en-US",
-    { month: "short", day: "numeric", year: "numeric" }
-  );
 
   return (
     <div className="bg-[#f6f7f9] p-6">
@@ -115,44 +121,21 @@ const FriendDetails = () => {
           <div className="bg-white rounded-xl shadow-sm p-5">
             <p className="font-semibold text-slate-900 mb-4">Quick Check-In</p>
             <div className="grid grid-cols-3 gap-3">
-              <button className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z" />
-                </svg>
+              <button onClick={()=> handleAdd(expectedFriend,'Call')} className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50">
+                <img src={Call} />
+
                 <span className="text-sm">Call</span>
               </button>
-              <button className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
-                </svg>
+              <button onClick={()=> handleAdd(expectedFriend,'Text')} className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50">
+                <img src={Text} />
                 <span className="text-sm">Text</span>
               </button>
-              <button className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <rect x="2" y="6" width="14" height="12" rx="2" />
-                  <path d="M16 10.5 22 7v10l-6-3.5Z" />
-                </svg>
+              <button onClick={()=> handleAdd(expectedFriend,'Video')} className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50">
+                <img
+                  className="width=50
+                     height=50"
+                  src={Video}
+                />
                 <span className="text-sm">Video</span>
               </button>
             </div>

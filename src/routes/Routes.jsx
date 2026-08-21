@@ -1,9 +1,10 @@
 import { createBrowserRouter } from "react-router";
 import MainLayout from "../layout/MainLayout";
 import HomePage from "../pages/homepage/homepage";
-import Books from "../pages/books/Books";
+import Books from "../pages/friends/Friends";
 import ErrorPage from "../pages/Errorpage/Errorpage";
 import FriendDetails from "../pages/friendDetails/FriendDetails";
+import Friends from "../pages/friends/Friends";
 
 export const router = createBrowserRouter([
   {
@@ -15,8 +16,8 @@ export const router = createBrowserRouter([
         element:<HomePage></HomePage>,
       },
       {
-        path:'/books',
-        element:<Books></Books>
+        path:'/friends',
+        element:<Friends></Friends>
       },
       {
         path : '/friendDetails/:id',

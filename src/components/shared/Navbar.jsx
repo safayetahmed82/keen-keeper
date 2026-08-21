@@ -26,7 +26,7 @@ const Navbar = () => {
           </li>
           <li className="ml-10">
             <NavLink
-              to={"/Timeline"}
+              to={"/friends"}
               className={({ isActive }) =>
                 isActive ? "text-white bg-green-800 " : ""
               }

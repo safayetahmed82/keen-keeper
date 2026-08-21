@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import {router} from './routes/Routes';
 import {RouterProvider } from 'react-router';
+import FriendProvider from './context/FriendContext';
 
 
 
@@ -10,6 +11,8 @@ import {RouterProvider } from 'react-router';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-  <RouterProvider router={router}></RouterProvider>
+    <FriendProvider>
+      <RouterProvider router={router}></RouterProvider>
+    </FriendProvider>
   </StrictMode>,
 )
