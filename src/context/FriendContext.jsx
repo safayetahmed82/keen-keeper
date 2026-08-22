@@ -1,4 +1,5 @@
 import React, { createContext, useState } from 'react'
+import { toast } from 'react-toastify';
 
 export const FriendContext= createContext();
 
@@ -13,7 +14,7 @@ const FriendProvider = ({children}) => {
     item.id===friend.id &&
     item.type===type);
     if(isExist){
-    alert('its added alredy')
+    toast.error ('its added alredy')
     return
     }
 
@@ -25,7 +26,7 @@ const FriendProvider = ({children}) => {
     },
      
     ])
-    alert (`${friend.name} is  added`) 
+    toast.success (`${friend.name} is  added`) 
    };
    const data ={
     contact,setContact,handleAdd,
