@@ -75,7 +75,7 @@ const Footer = () => {
         </div>
       </div>
  
-      <div className="h-1 bg-emerald-400" />
+     
     </footer>
   )
 }

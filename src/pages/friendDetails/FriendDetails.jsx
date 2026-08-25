@@ -9,7 +9,7 @@ const FriendDetails = () => {
   const { id } = useParams();
   const friendId = Number(id);
   const friends = useLoaderData();
-  const expectedFriend = friends.find((friend) => friend.id == id);
+  const expectedFriend = friends.find((friend) => friend.id == friendId);
   const {
     name,
     picture,
@@ -27,12 +27,12 @@ const FriendDetails = () => {
     day: "numeric",
     year: "numeric",
   });
-  const {handleAdd,contact}= useContext(FriendContext);
+  const {handleAdd}= useContext(FriendContext);
   
 
   return (
     <div className="bg-[#f6f7f9] p-6">
-      <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-4 max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
         <div className="flex flex-col gap-4">
           <div className="bg-white rounded-xl shadow-sm p-6 text-center">
             <img

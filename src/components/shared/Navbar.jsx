@@ -37,7 +37,7 @@ const Navbar = () => {
           </li>
           <li className="ml-10">
             <NavLink
-              to={"/States"}
+              to={"/Stats"}
               className={({ isActive }) =>
                 isActive ? "text-white bg-green-800 " : ""
               }
@@ -48,9 +48,7 @@ const Navbar = () => {
           </li>
         </ul>
       </div>
-      {/* <div className="navbar-end">
-    <a className="btn">Button</a>
-  </div> */}
+     
     </div>
   );
 };

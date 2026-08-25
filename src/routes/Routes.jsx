@@ -5,6 +5,7 @@ import Books from "../pages/friends/Friends";
 import ErrorPage from "../pages/Errorpage/Errorpage";
 import FriendDetails from "../pages/friendDetails/FriendDetails";
 import Friends from "../pages/friends/Friends";
+import Stats from "../pages/Stats/Stats";
 
 export const router = createBrowserRouter([
   {
@@ -23,6 +24,11 @@ export const router = createBrowserRouter([
         path : '/friendDetails/:id',
         Component: FriendDetails,
         loader : ()=> fetch ("/friendsData.json")
+      },
+      {
+        path : '/Stats',
+        element : <Stats></Stats>
+        
       }
     ],
     errorElement: <ErrorPage></ErrorPage>

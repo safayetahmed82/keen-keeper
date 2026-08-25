@@ -7,9 +7,11 @@ import AllFriends from '../components/homepage/AllFriends.jsx.jsx'
 
 const MainLayout = () => {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col">
         <Navbar></Navbar>
+         <main className="flex-grow">
         <Outlet></Outlet>
+        </main>
         <Footer></Footer>
     </div>
   )
