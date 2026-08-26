@@ -27,8 +27,7 @@ const FriendDetails = () => {
     day: "numeric",
     year: "numeric",
   });
-  const {handleAdd}= useContext(FriendContext);
-  
+  const { handleAdd } = useContext(FriendContext);
 
   return (
     <div className="bg-[#f6f7f9] p-6">
@@ -36,7 +35,7 @@ const FriendDetails = () => {
         <div className="flex flex-col gap-4">
           <div className="bg-white rounded-xl shadow-sm p-6 text-center">
             <img
-              src={picture}
+              src={`${import.meta.env.BASE_URL}${picture.replace(/^\//, "")}`}
               alt={name}
               className="w-16 h-16 rounded-full object-cover mx-auto mb-3"
             />
@@ -121,16 +120,25 @@ const FriendDetails = () => {
           <div className="bg-white rounded-xl shadow-sm p-5">
             <p className="font-semibold text-slate-900 mb-4">Quick Check-In</p>
             <div className="grid grid-cols-3 gap-3">
-              <button onClick={()=> handleAdd(expectedFriend,'Call')} className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50">
+              <button
+                onClick={() => handleAdd(expectedFriend, "Call")}
+                className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50"
+              >
                 <img src={Call} />
 
                 <span className="text-sm">Call</span>
               </button>
-              <button onClick={()=> handleAdd(expectedFriend,'Text')} className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50">
+              <button
+                onClick={() => handleAdd(expectedFriend, "Text")}
+                className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50"
+              >
                 <img src={Text} />
                 <span className="text-sm">Text</span>
               </button>
-              <button onClick={()=> handleAdd(expectedFriend,'Video')} className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50">
+              <button
+                onClick={() => handleAdd(expectedFriend, "Video")}
+                className="flex flex-col items-center gap-2 border border-slate-200 rounded-lg py-4 hover:bg-slate-50"
+              >
                 <img
                   className="width=50
                      height=50"

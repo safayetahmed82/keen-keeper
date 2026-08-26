@@ -9,13 +9,19 @@ const Stats = () => {
   const videoCount = contact.filter((item) => item.type === "Video").length;
 
   const data = [
-    { name: "Call", value: callCount, color: "#3b82f6" },
-    { name: "Text", value: textCount, color: "#22c55e" },
-    { name: "Video", value: videoCount, color: "#f97316" },
+    { name: "Call", value: callCount, color: "#1f4a3d" },
+    { name: "Text", value: textCount, color: "#f97316" },
+    { name: "Video", value: videoCount, color: "#8b5cf6" },
   ];
 
   return (
-    <div className="mt-10 flex justify-center">
+    
+   <>
+   <div className="my-10 flex justify-center">
+     <h2 className="text-2xl font-bold">Friendship Analytics</h2>
+   </div>
+    <div className="mb-10 flex justify-center">
+     
       <PieChart
         style={{
           width: "100%",
@@ -41,7 +47,32 @@ const Stats = () => {
 
         <Tooltip />
       </PieChart>
+      
     </div>
+    <div className=" flex justify-center gap-6 my-20">
+        <div className="flex items-center gap-2">
+          <span
+            className="w-2.5 h-2.5 rounded-full"
+            style={{ backgroundColor: "#f97316" }}
+          ></span>
+          <span className="text-xs text-slate-600">Text</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span
+            className="w-2.5 h-2.5 rounded-full"
+          style={{ backgroundColor: "#1f4a3d" }}
+          ></span>
+          <span className="text-xs text-slate-600">Call</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span
+            className="w-2.5 h-2.5 rounded-full"
+            style={{ backgroundColor: "#8b5cf6" }}
+          ></span>
+          <span className="text-xs text-slate-600">Video</span>
+        </div>
+      </div>
+   </>
   );
 };
 

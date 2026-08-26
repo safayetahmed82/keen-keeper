@@ -7,7 +7,8 @@ import FriendDetails from "../pages/friendDetails/FriendDetails";
 import Friends from "../pages/friends/Friends";
 import Stats from "../pages/Stats/Stats";
 
-export const router = createBrowserRouter([
+export const router = createBrowserRouter(
+  [
   {
     path: "/",
     element: <MainLayout></MainLayout>,
@@ -29,7 +30,12 @@ export const router = createBrowserRouter([
         path: "/Stats",
         element: <Stats></Stats>,
       },
+      
     ],
     errorElement: <ErrorPage></ErrorPage>,
   },
-]);
+],
+  {
+    basename: "/keen-keeper/",
+  }
+);

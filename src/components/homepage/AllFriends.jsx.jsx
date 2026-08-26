@@ -17,7 +17,7 @@ const AllFriends = () => {
             className="bg-white rounded-2xl shadow-md p-6 text-center h-full w-full flex flex-col"
           >
             <img
-              src={friend.picture}
+              src={`${import.meta.env.BASE_URL}${friend.picture.replace(/^\//, "")}`}
               alt={friend.name}
               className="w-20 h-20 rounded-full object-cover mx-auto mb-4"
             />
