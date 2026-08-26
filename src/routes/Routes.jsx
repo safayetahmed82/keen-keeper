@@ -10,29 +10,26 @@ import Stats from "../pages/Stats/Stats";
 export const router = createBrowserRouter([
   {
     path: "/",
-    element:<MainLayout></MainLayout>,
-    children : [
+    element: <MainLayout></MainLayout>,
+    children: [
       {
-        index:true,
-        element:<HomePage></HomePage>,
+        index: true,
+        element: <HomePage></HomePage>,
       },
       {
-        path:'/friends',
-        element:<Friends></Friends>
+        path: "/friends",
+        element: <Friends></Friends>,
       },
       {
-        path : '/friendDetails/:id',
+        path: "/friendDetails/:id",
         Component: FriendDetails,
-        loader : ()=> fetch ("/friendsData.json")
+        loader: () => fetch(`${import.meta.env.BASE_URL}friendsData.json`),
       },
       {
-        path : '/Stats',
-        element : <Stats></Stats>
-        
-      }
+        path: "/Stats",
+        element: <Stats></Stats>,
+      },
     ],
-    errorElement: <ErrorPage></ErrorPage>
+    errorElement: <ErrorPage></ErrorPage>,
   },
- 
- 
 ]);
