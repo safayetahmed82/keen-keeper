@@ -7,12 +7,12 @@ import { TfiStatsUp } from "react-icons/tfi";
 
 const Navbar = () => {
   return (
-    <div className="navbar bg-base-100 shadow-sm">
-      <div className="navbar-start ml-10">
+    <div className="navbar bg-base-100 shadow-sm px-2 sm:px-4 lg:px-10 flex-col md:flex-row items-center md:items-stretch">
+      <div className="navbar-start w-full md:flex-1 flex justify-center md:w-auto md:justify-start">
         <img src={Logo} alt="Logo" />
       </div>
-      <div className="navbar-end hidden lg:flex mr-10">
-        <ul className="menu menu-horizontal px-1 ">
+      <div className="navbar-end w-full md:flex-1 flex justify-center md:w-auto md:justify-end mt-2 md:mt-0  ">
+        <ul className="menu menu-horizontal px-1 flex justify-center gap-2 md:gap-0 ">
           <li>
             <NavLink
               to={"/"}
@@ -24,7 +24,7 @@ const Navbar = () => {
               Home
             </NavLink>
           </li>
-          <li className="ml-10">
+          <li className="md:ml-10">
             <NavLink
               to={"/friends"}
               className={({ isActive }) =>
@@ -35,7 +35,7 @@ const Navbar = () => {
               Timeline
             </NavLink>
           </li>
-          <li className="ml-10">
+          <li className="md:ml-10">
             <NavLink
               to={"/Stats"}
               className={({ isActive }) =>
