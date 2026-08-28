@@ -7,7 +7,7 @@ const ErrorPage = () => {
         
     <div className="min-h-screen bg-[#1f4a3d] text-white flex items-center justify-center px-4 sm:px-8 relative overflow-hidden">
       <div className="relative text-center max-w-lg mx-auto">
-        {/* signature element: a "wilted" 404 with a falling leaf */}
+        
         <div className="relative inline-block mb-6 sm:mb-8">
           <h1 className="text-7xl sm:text-8xl md:text-9xl font-extrabold tracking-tight leading-none">
             4

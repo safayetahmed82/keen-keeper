@@ -5,6 +5,7 @@ import { FaPhone, FaComment, FaVideo } from "react-icons/fa";
 const Friends = () => {
   const { contact } = useContext(FriendContext);
   const [filter, setfilter] = useState("ALL");
+  const currentDate = new Date().toLocaleDateString();
 
   const filteredContact =
     filter === "ALL" ? contact : contact.filter((item) => item.type === filter);
@@ -70,9 +71,7 @@ const Friends = () => {
                     {item.type} with {item.name}
                   </h3>
 
-                  <p className="text-xs text-base-content/60">
-                    {item.next_due_date}
-                  </p>
+                  <p className="text-xs text-base-content/60">{currentDate}</p>
                 </div>
               </div>
             </div>
