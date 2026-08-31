@@ -1,4 +1,4 @@
-import React, { use } from "react";
+import React, { use, Suspense } from "react";
 import { Link } from "react-router";
 
 const friendsPromise = fetch(
@@ -66,5 +66,18 @@ const AllFriends = () => {
     </div>
   );
 };
+const AllFriendsWithLoading = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex justify-center items-center min-h-[400px]">
+          <span className="loading loading-spinner loading-lg"></span>
+        </div>
+      }
+    >
+      <AllFriends />
+    </Suspense>
+  );
+};
 
-export default AllFriends;
+export default AllFriendsWithLoading;
